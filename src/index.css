@@ -1,13 +1,674 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* ============================= */
+/* 🌐 GLOBAL DESIGN SYSTEM */
+/* ============================= */
+
+:root {
+  /* Light Theme */
+  --color-primary: #2563eb;
+  --color-primary-soft: #e0e7ff;
+
+  --color-bg: #f8fafc;
+  --color-card: #ffffff;
+  --color-text: #0f172a;
+  --color-text-muted: #475569;
+  --color-border: #e5e7eb;
+
+  /* Dark Theme */
+  --dark-bg-main: #020617;
+  --dark-bg-deep: #000000;
+  --dark-card: rgba(2, 6, 23, 0.75);
+  --dark-nav: rgba(2, 6, 23, 0.9);
+  --dark-text: #f8fafc;
+  --dark-muted: #cbd5f5;
+  --dark-border: rgba(255, 255, 255, 0.08);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 20px 60px rgba(0, 0, 0, 0.55);
+
+  --container-width: 1200px;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* ============================= */
+/* 🔄 RESET */
+/* ============================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ============================= */
+/* 🖥️ BASE */
+/* ============================= */
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Inter, Helvetica, Arial, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.7;
+}
+
+/* ============================= */
+/* 🔗 LINKS */
+/* ============================= */
+
+a {
+  text-decoration: none;
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ============================= */
+/* 📦 LAYOUT SYSTEM */
+/* ============================= */
+
+.page {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 80px 24px;
+}
+
+/* ============================= */
+/* 🃏 CARD SYSTEM */
+/* ============================= */
+
+.card {
+  background-color: var(--color-card);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  padding: 28px;
+}
+
+/* ============================= */
+/* 🔘 BUTTON SYSTEM */
+/* ============================= */
+
+.primary-btn {
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  color: #ffffff;
+  padding: 14px 28px;
+  border-radius: 999px;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary-btn:hover {
+  opacity: 0.95;
+}
+
+/* ============================= */
+/* 📝 FORM BASE */
+/* ============================= */
+
+.form-container {
+  background-color: var(--color-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  padding: 36px;
+  box-shadow: var(--shadow-md);
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  font-size: 15px;
+}
+
+/* ============================= */
+/* 🧭 NAVBAR – PREMIUM */
+/* ============================= */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(16px);
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.85),
+      rgba(255, 255, 255, 0.7));
+  border-bottom: 1px solid var(--color-border);
+}
+
+.nav-container {
+  max-width: var(--container-width);
+  margin: auto;
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+}
+
+.nav-links a {
+  color: var(--color-text-muted);
+  position: relative;
+}
+
+.nav-links a:hover {
+  color: var(--color-text);
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--color-primary);
+  transition: width 0.25s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.theme-btn,
+.menu-btn {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+/* ============================= */
+/* 🌑 DARK MODE – PROFESSIONAL */
+/* ============================= */
+
+.dark-mode {
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 600px at 50% -200px,
+      rgba(99, 102, 241, 0.18),
+      transparent 60%),
+    linear-gradient(180deg,
+      var(--dark-bg-main) 0%,
+      var(--dark-bg-main) 45%,
+      var(--dark-bg-deep) 100%);
+  color: var(--dark-text);
+}
+
+/* Navbar Dark */
+.dark-mode .navbar {
+  background: linear-gradient(180deg,
+      rgba(2, 6, 23, 0.95),
+      rgba(2, 6, 23, 0.85));
+  border-bottom: 1px solid var(--dark-border);
+}
+
+.dark-mode .logo {
+  color: var(--dark-text);
+}
+
+.dark-mode .nav-links a {
+  color: var(--dark-muted);
+}
+
+.dark-mode .nav-links a:hover {
+  color: var(--dark-text);
+}
+
+.dark-mode .theme-btn,
+.dark-mode .menu-btn {
+  border-color: var(--dark-border);
+  color: var(--dark-text);
+}
+
+/* Dark Cards */
+.dark-mode .card,
+.dark-mode .form-container {
+  background: var(--dark-card);
+  border: 1px solid var(--dark-border);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+}
+
+/* Text hierarchy */
+.dark-mode h1,
+.dark-mode h2,
+.dark-mode h3 {
+  color: #ffffff;
+}
+
+.dark-mode p {
+  color: var(--dark-muted);
+}
+
+/* ============================= */
+/* 📱 MOBILE */
+/* ============================= */
+
+.menu-btn {
+  display: none;
+}
+
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  padding: 18px 24px;
+  background-color: inherit;
+  border-top: 1px solid var(--dark-border);
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .mobile-menu {
+    display: flex;
+  }
+
+  .page {
+    padding: 60px 18px;
+  }
+}
+
+/* ============================= */
+/* 🚀 HERO SECTION */
+/* ============================= */
+
+.hero {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 24px;
+}
+
+.hero-content {
+  max-width: 900px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 24px;
+  letter-spacing: -1px;
+}
+
+.hero h1 span {
+  background: linear-gradient(135deg, #2563eb, #6366f1);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  font-size: 18px;
+  color: var(--color-text-muted);
+  max-width: 720px;
+  margin: 0 auto 40px;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+}
+
+/* Secondary button */
+.secondary-btn {
+  padding: 14px 28px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* ============================= */
+/* 🌙 HERO DARK MODE */
+/* ============================= */
+
+.dark-mode .hero h1 {
+  color: #ffffff;
+}
+
+.dark-mode .hero p {
+  color: #cbd5f5;
+}
+
+.dark-mode .secondary-btn {
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+/* ============================= */
+/* 📱 RESPONSIVE */
+/* ============================= */
+
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 38px;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 80px 18px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+}
+
+/* ============================= */
+/* 📰 BLOG CARD – DARK MODE */
+/* ============================= */
+
+.dark-mode .card {
+  background: linear-gradient(180deg,
+      rgba(15, 23, 42, 0.85),
+      rgba(2, 6, 23, 0.85));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(6px);
+}
+
+/* Hover polish */
+.dark-mode .card:hover {
+  transform: translateY(-2px);
+  transition: transform 0.25s ease;
+}
+
+/* Blog card text hierarchy */
+.dark-mode .card h3 {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.dark-mode .card p {
+  color: #cbd5f5;
+}
+
+.dark-mode .card a {
+  color: #93c5fd;
+}
+
+.dark-mode .card a:hover {
+  text-decoration: underline;
+  color: #6366f1;
+}
+
+/* ============================= */
+/* 📰 BLOG CARD – BASE */
+/* ============================= */
+
+.blog-card {
+  margin-bottom: 32px;
+}
+
+.blog-card-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+
+.blog-description {
+  margin: 12px 0;
+}
+
+.blog-meta {
+  font-size: 14px;
+  opacity: 0.75;
+  margin-bottom: 14px;
+}
+
+.read-more {
+  font-weight: 600;
+}
+
+/* ============================= */
+/* 🦶 FOOTER – PROFESSIONAL */
+/* ============================= */
+
+.footer {
+  margin-top: 120px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-card);
+}
+
+.footer-container {
+  max-width: var(--container-width);
+  margin: auto;
+  padding: 60px 24px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+}
+
+.footer h3 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.footer h4 {
+  font-size: 14px;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.footer p {
+  color: var(--color-text-muted);
+  max-width: 360px;
+}
+
+.footer a {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--color-text-muted);
+}
+
+.footer a:hover {
+  color: var(--color-primary);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding: 18px;
+  font-size: 14px;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+/* Dark Mode */
+.dark-mode .footer {
+  background: transparent;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dark-mode .footer p,
+.dark-mode .footer a,
+.dark-mode .footer-bottom {
+  color: var(--dark-muted);
+}
+
+.dark-mode .footer h3,
+.dark-mode .footer h4 {
+  color: #ffffff;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+}
+
+/* ============================= */
+/* 🔍 SEARCH & FILTER BAR */
+/* ============================= */
+
+.filters {
+  display: flex;
+  gap: 16px;
+  margin: 32px 0 40px;
+  flex-wrap: wrap;
+}
+
+.filters input,
+.filters select {
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  font-size: 14px;
+  min-width: 220px;
+  background: var(--color-card);
+  color: var(--color-text);
+}
+
+/* ============================= */
+/* 🌙 DARK MODE – SEARCH */
+/* ============================= */
+
+.dark-mode .filters input,
+.dark-mode .filters select {
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.dark-mode .filters input::placeholder {
+  color: #94a3b8;
+}
+
+/* ============================= */
+/* 🌙 DARK MODE – FORMS */
+/* ============================= */
+
+.dark-mode input,
+.dark-mode textarea,
+.dark-mode select {
+  background: rgba(15, 23, 42, 0.9);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.dark-mode input::placeholder,
+.dark-mode textarea::placeholder {
+  color: #94a3b8;
+}
+
+/* ============================= */
+/* 🚨 CONFIRM MODAL */
+/* ============================= */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+}
+
+.modal-card {
+  background: var(--color-card);
+  border-radius: 14px;
+  padding: 32px;
+  max-width: 420px;
+  width: 90%;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.4);
+  text-align: center;
+}
+
+.modal-card h3 {
+  margin-bottom: 12px;
+}
+
+.modal-card p {
+  margin-bottom: 24px;
+  color: var(--color-text-muted);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+
+.danger-btn {
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.danger-btn:hover {
+  opacity: 0.9;
+}
+
+.danger-text {
+  background: none;
+  border: none;
+  color: #dc2626;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Dark Mode */
+.dark-mode .modal-card {
+  background: rgba(2, 6, 23, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dark-mode .modal-card p {
+  color: var(--dark-muted);
 }
